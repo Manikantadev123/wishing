@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9dce8">
+<title>For Rupa, With Love | Merry Christmas</title>
+<style>
+:root{--rose:#c83f75;--deep:#742344;--pink:#f7c9d9;--cream:#fff7fa;--gold:#bd8b50}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#672b46;background:#d985a6 url('christmas-couple-background.png') center center/cover fixed no-repeat;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(115deg,rgba(137,35,76,.34) 0%,rgba(246,190,211,.42) 32%,rgba(255,248,251,.70) 58%,rgba(198,75,119,.25) 100%),radial-gradient(ellipse at 52% 42%,rgba(255,255,255,.62),rgba(245,177,202,.22) 72%);z-index:0;pointer-events:none}
+#weather{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.fall{position:absolute;top:-45px;animation:fall linear infinite;user-select:none;text-shadow:0 2px 8px #fff9}
+.fall.snow{color:#fff;font-size:14px;opacity:.9}
+.fall.heart{color:#e94d83;opacity:.78;font-size:18px}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+main{position:relative;z-index:1;width:min(780px,92%);margin:auto;padding:38px 0 60px}
+.hero{text-align:center;padding:34px 20px 24px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#873452}
+h1{font-weight:400;font-size:clamp(42px,8vw,76px);line-height:1.02;margin:15px 0 8px;color:#762644;text-shadow:0 2px 18px #fff}
+h1 em{display:block;color:#bd3e70;font-size:.72em;margin-top:10px}
+.subtitle{font-size:clamp(16px,2.6vw,19px);line-height:1.7;max-width:590px;margin:20px auto;color:#68364c}
+.ornament{color:#c78b9f;letter-spacing:.55em;margin:18px 0}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:28px auto 8px}
+button{font-family:Arial,sans-serif;letter-spacing:.04em;cursor:pointer;border:1px solid #fff;background:linear-gradient(135deg,#d95788,#9f315f);color:white;padding:15px 24px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 9px 25px #a53f6633;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px);box-shadow:0 13px 30px #a53f6655}
+button.secondary{background:linear-gradient(135deg,#fff8fb,#efbfd1);color:#873452;border:1px solid #e9a9bf}
+.panel{display:none;margin:26px auto 0;padding:clamp(24px,5vw,44px);background-color:rgba(255,244,249,.94);border:1px solid #fff;border-radius:26px;box-shadow:0 18px 55px #87435b2b;backdrop-filter:blur(9px);animation:open .55s ease both;background-position:center;background-size:cover;background-repeat:no-repeat;position:relative;isolation:isolate}
+#letterPanel{background-image:linear-gradient(rgba(255,235,243,.82),rgba(255,246,250,.88)),url('love-letter-background.png')}
+#sweetPanel{background-image:linear-gradient(rgba(248,218,231,.80),rgba(255,244,249,.88)),url('sweet-message-background.png')}
+.panel>*{position:relative;z-index:1}
+.panel.show{display:block}
+@keyframes open{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.panel h2{text-align:center;font-weight:400;font-size:clamp(27px,5vw,36px);color:#9f315f;margin:0 0 8px}
+.small{text-align:center;font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#98506b;margin:0 0 26px}
+.letter{font-size:17px;line-height:1.95;color:#5e3045}
+.letter p{margin:0 0 17px}
+.sign{font-size:24px;font-style:italic;color:#a83263;margin-top:24px}
+.wishtext{text-align:center;font-size:19px;line-height:1.9;color:#642d47}
+.wishtext .bigheart{font-size:38px;color:#e45182}
+.footer{text-align:center;margin:38px 0 0;color:#804d62;font-size:13px;line-height:1.8;text-shadow:0 1px 10px white}
+@media(max-width:650px){
+ body{background-position:32% center;background-attachment:scroll}
+ body:before{background:linear-gradient(135deg,rgba(145,38,82,.22),rgba(255,241,247,.68) 52%,rgba(214,112,151,.30))}
+ main{padding-top:20px}
+ .hero{padding:28px 8px 18px}
+ .subtitle{background:#fff9;padding:12px;border-radius:16px}
+ .actions{flex-direction:column;align-items:center}
+ button{width:min(330px,100%);min-height:50px}
+ .panel{padding:24px 20px;border-radius:20px}
+ .letter{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="weather" aria-hidden="true"></div>
+<main>
+ <header class="hero">
+  <div class="kicker">A little Christmas magic, made just for you</div>
+  <h1>Merry Christmas <em>My Dearest Rupa ❤️</em></h1>
+  <div class="ornament">♡ ✧ ❄ ✧ ♡</div>
+  <p class="subtitle">Among all the beautiful lights of Christmas, you are the one who makes my world glow a little brighter. I made this special place just for you.</p>
+  <div class="actions">
+   <button id="heartBtn" onclick="togglePanel('letterPanel','heartBtn')">♡ Open My Heart ♡</button>
+   <button class="secondary" id="sweetBtn" onclick="togglePanel('sweetPanel','sweetBtn')">My Lovely and Sweetest Person 💗</button>
+  </div>
+ </header>
+
+ <section class="panel" id="letterPanel">
+  <h2>My Heart, Written for You</h2>
+  <div class="small">A personal letter from Manikanta</div>
+  <article class="letter">
+   <p>My dearest Rupa,</p>
+   <p>This Christmas, I wanted to give you something more meaningful than a gift wrapped in beautiful paper. I wanted to give you a little piece of my heart, written in words, so you can open it whenever you need a reminder of how precious you are.</p>
+   <p>You bring a special warmth into my thoughts. Even an ordinary day feels more beautiful when it carries a little thought of you. I may not always find the perfect words, but my wishes for your happiness are always sincere.</p>
+   <p>As the Bible teaches us, love is patient and kind. I hope to show you love through patience, respect, honesty, understanding, and care—not only through words, but through the little things that matter every day.</p>
+   <p>May God guide your steps, protect your dreams, calm your worries, and fill your life with peace. May you always find reasons to smile, strength when life feels difficult, and people who remind you how wonderfully special you are.</p>
+   <p>Thank you for being you, Rupa. If I could place one wish beneath the Christmas tree, it would be that your heart stays happy and your life keeps blooming with love and hope.</p>
+   <p class="sign">With all my love,<br>Manikanta ❤️</p>
+  </article>
+ </section>
+
+ <section class="panel" id="sweetPanel">
+  <h2>My Lovely and Sweetest Person 💕</h2>
+  <div class="small">Please open this little message</div>
+  <div class="wishtext">
+   <div class="bigheart">♥</div>
+   Rupa, you are a beautiful thought in my day and a sweet reason behind so many smiles. I hope this Christmas wraps you in warmth, fills your home with laughter, and brings your heart the peace it deserves.<br><br>
+   May every snowflake carry a blessing, every Christmas light remind you of hope, and every new morning bring you something wonderful.<br><br>
+   <strong>Merry Christmas, my sweetest person. Keep smiling—you deserve all the beautiful things. ❤️</strong>
+  </div>
+ </section>
+
+ <footer class="footer">Made with love, prayers, and a thousand little hearts.<br>Forever wishing you joy and peace.<br><span style="font-size:23px;color:#d94e7d">♥</span><br>From Manikanta to Rupa</footer>
+</main>
+<script>
+function togglePanel(panelId,buttonId){
+ const panel=document.getElementById(panelId);
+ const btn=document.getElementById(buttonId);
+ const opening=!panel.classList.contains('show');
+ panel.classList.toggle('show',opening);
+ btn.setAttribute('aria-expanded',String(opening));
+ if(opening){setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'center'}),80);}
+}
+const layer=document.getElementById('weather');
+for(let i=0;i<64;i++){
+ const el=document.createElement('span');
+ const isHeart=i%3===0;
+ el.className='fall '+(isHeart?'heart':'snow');
+ el.textContent=isHeart?(i%2?'♥':'♡'):(i%2?'❄':'✧');
+ el.style.left=Math.random()*100+'%';
+ el.style.animationDuration=(8+Math.random()*13)+'s';
+ el.style.animationDelay=(-Math.random()*20)+'s';
+ el.style.setProperty('--drift',(Math.random()*150-75)+'px');
+ el.style.fontSize=(isHeart?12+Math.random()*15:9+Math.random()*13)+'px';
+ layer.appendChild(el);
+}
+</script>
+</body>
+</html>
